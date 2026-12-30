@@ -700,12 +700,59 @@
       color: var(--navy); font-weight: 700;
     }
 
-    /* Two org cards */
+    /* DSN organization and its internal projects */
     .about-orgs {
+      margin-bottom: 64px;
+    }
+    .about-org-card.about-org-parent { padding: 40px; }
+    .about-org-card.about-org-parent::after { display: none; }
+    .about-projects {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 64px;
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .about-project-card {
+      position: relative;
+      padding: 24px;
+      background: rgba(10,36,99,0.035);
+      border: 1px solid rgba(10,36,99,0.09);
+      border-radius: 14px;
+    }
+    .about-project-tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: rgba(74,158,214,0.12);
+      color: var(--blue-mid);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .about-project-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text-dark);
+    }
+    .about-project-name small {
+      display: block;
+      margin-top: 3px;
+      color: var(--text-muted);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+    .about-project-desc {
+      margin-top: 10px;
+      color: var(--text-mid);
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.85;
+      letter-spacing: 0.04em;
     }
     .about-org-card {
       position: relative;
@@ -823,7 +870,8 @@
     /* About responsive */
     @media (max-width: 860px) {
       .about-header { grid-template-columns: 1fr; gap: 32px; margin-bottom: 48px; }
-      .about-orgs   { grid-template-columns: 1fr; gap: 16px; }
+      .about-org-card.about-org-parent { padding: 28px 22px; }
+      .about-projects { grid-template-columns: 1fr; gap: 12px; }
       .about-philosophy { flex-direction: column; }
       .about-philosophy-accent { width: 100%; height: 5px; }
       .about-philosophy-body  { padding: 32px 28px; }
@@ -1985,27 +2033,36 @@
         </div>
       </div>
 
-      <!-- Org cards -->
+      <!-- DSN organization and its projects -->
       <div class="about-orgs">
-        <div class="about-org-card dsaa fade-in delay-1" data-mark="DSAA">
-          <span class="about-org-tag">内部プロジェクト｜For Clinic Directors</span>
+        <div class="about-org-card dsn about-org-parent fade-in delay-1" data-mark="DSN">
+          <span class="about-org-tag">運営主体｜一般社団法人</span>
           <h3 class="about-org-name">
-            DSAA
-            <small>Doctors' Synergy Activity Association</small>
+            一般社団法人Doctors' Solution Network
+            <small>略称：DSN</small>
           </h3>
           <p class="about-org-desc">
-            クリニック・歯科医院の院長が集う、医療経営の同志コミュニティ。社外CxOチームによる経営伴走と、クローズドな本音共有の場を提供します。「経営の孤独」を、構造から解消します。
+            医療・ヘルスケアに関わる人と組織をつなぎ、相互支援や経営基盤の向上を通じて、持続可能な医療・地域社会の発展を目指します。
           </p>
-        </div>
-        <div class="about-org-card dsn fade-in delay-2" data-mark="DSN">
-          <span class="about-org-tag">法人事業｜For Healthcare Advisors</span>
-          <h3 class="about-org-name">
-            DSN
-            <small>Doctors' Solution Network</small>
-          </h3>
-          <p class="about-org-desc">
-            Dr.のそばで本物の貢献をしたい支援家のための専門家ネットワーク。「単なる業者」から「院長が頼りにする専門家」へ——あなたの価値を正しく届けます。
-          </p>
+          <div class="about-projects" aria-label="DSNのプロジェクト・事業">
+            <article class="about-project-card">
+              <span class="about-project-tag">内部プロジェクト</span>
+              <h4 class="about-project-name">
+                DSAA
+                <small>Doctors' Synergy Activity Association</small>
+              </h4>
+              <p class="about-project-desc">
+                クリニック・歯科医院の院長が集う医療経営コミュニティ。社外CxOチームによる経営伴走と、クローズドな本音共有の場を提供します。
+              </p>
+            </article>
+            <article class="about-project-card">
+              <span class="about-project-tag">法人事業</span>
+              <h4 class="about-project-name">医療専門家ネットワーク</h4>
+              <p class="about-project-desc">
+                医療機関を支援する専門家が連携し、知見や専門性を院長へ届けるネットワークを運営します。
+              </p>
+            </article>
+          </div>
         </div>
       </div>
 
@@ -2036,7 +2093,7 @@
       <div class="services-header fade-in">
         <p class="section-label">Services &amp; Benefits</p>
         <h2 class="section-heading" id="services-heading">
-          DSNの事業：DSAAと医療専門家ネットワーク
+          DSNのプロジェクト・事業
         </h2>
         <p class="section-lead">
           院長には「頼れるチーム」を。支援家には「届く舞台」を。
@@ -2044,16 +2101,16 @@
       </div>
 
       <!-- Tab buttons -->
-      <div class="services-tabs" role="tablist" aria-label="内部プロジェクトDSAAとDSN法人事業の切り替え">
+      <div class="services-tabs" role="tablist" aria-label="DSNの対象別サービス切り替え">
         <button class="tab-btn dsaa-tab active" role="tab"
           aria-selected="true" aria-controls="dsaa-panel" id="tab-dsaa">
           <span class="tab-dot" aria-hidden="true"></span>
-          DSAA｜院長向けサービス
+          院長向け｜内部プロジェクトDSAA
         </button>
         <button class="tab-btn dsn-tab" role="tab"
           aria-selected="false" aria-controls="dsn-panel" id="tab-dsn">
           <span class="tab-dot" aria-hidden="true"></span>
-          DSN｜支援家向けメリット
+          医療専門家向け｜DSN事業
         </button>
       </div>
 
@@ -2525,7 +2582,7 @@
         <h2 class="section-heading" id="pricing-heading">料金プラン</h2>
       </div>
       <p class="pricing-note-top fade-in delay-1">
-        DSNの会員サービス（院長向け内部プロジェクトDSAA・医療専門家ネットワーク）は共通の料金体系です。
+        DSNが運営する会員サービス（内部プロジェクトDSAA・医療専門家ネットワーク）は共通の料金体系です。
       </p>
 
       <!-- Campaign banner -->
@@ -2789,8 +2846,8 @@
             <div class="form-select-wrap">
               <select class="form-select" id="f-type" name="inquiry_type" required>
                 <option value="" disabled selected>選択してください</option>
-                <option value="dsaa">DSAA（院長・クリニック経営者）として入会を検討している</option>
-                <option value="dsn">DSN（支援家・専門家）として参加を検討している</option>
+                <option value="dsaa">院長・クリニック経営者として、内部プロジェクトDSAAへの参加を検討している</option>
+                <option value="dsn">医療専門家ネットワークへの参加を検討している</option>
                 <option value="other">その他（取材・提携・一般お問い合わせ）</option>
               </select>
             </div>
